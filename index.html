@@ -78,7 +78,7 @@
 .gcell{display:grid;gap:6px;align-content:start}.gdisp{justify-self:center;font-size:.72rem!important;padding:4px 10px!important}.gr .gdisp{color:#f3e6d4}
 .ct{position:relative}.ct.on::after{content:'✓';position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:var(--gold);color:#1a1208;font:700 10px/16px Figtree,sans-serif;text-align:center}
 .ct.dk{background:rgba(255,255,255,.05);border-color:rgba(217,164,65,.28)}.ct.dk.on{border-color:#d9a441}.gr .col-grid{margin-top:4px}
-.cd-pan .gdisp{margin-top:8px;justify-self:start}.room .wrap.tom{opacity:.55}
+.cd-pan>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1}.cd-pan .gdisp{margin-top:10px;align-self:flex-start;min-height:34px}.room .wrap.tom{opacity:.55}
 .slp-n{display:inline-flex;align-items:baseline;gap:.15em;cursor:text}.card input.slp-in[type=number],.slp-in{font:inherit;color:inherit;background:none;border:1.5px solid transparent;border-radius:10px;padding:0 .2em;margin-left:calc(-.2em - 1.5px);width:2.6em;min-width:1.2em;-moz-appearance:textfield;appearance:textfield;cursor:text}@supports(field-sizing:content){.card input.slp-in[type=number],.slp-in{field-sizing:content;width:auto}}.slp-in::-webkit-inner-spin-button,.slp-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.card input.slp-in[type=number]:focus,.slp-in:focus{outline:none;border-color:var(--gold)}
 .tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.tw{animation:none}}
 
@@ -275,7 +275,7 @@ input[type=checkbox]:checked::after{content:"✓";color:#1a1208;font-size:13px;f
 /* ===== plum editorial theme (dark mode) ===== */
 html[data-s][data-m=dark]{--moodg:linear-gradient(90deg,#2a1428,#5a2c4c,#9a6488,#d6a3b4,#ecd2c0);--moodg135:linear-gradient(135deg,#2a1428 0%,#5a2c4c 30%,#9a6488 55%,#d6a3b4 80%,#ecd2c0 100%);--bg:#1b0f1b;--ink:#f3eadf;--mut:#c6aebb;--a:#b88aa2;--b:#7a4560;--s:#e4c1c8;--gold:#dcc0a6;--c:rgba(60,33,57,.5);--bd:rgba(255,226,238,.08)}
 html[data-m=dark] body{background:radial-gradient(70% 55% at 6% -4%,rgba(112,36,58,.42),transparent 72%),radial-gradient(60% 48% at 96% 2%,rgba(176,128,156,.2),transparent 72%),radial-gradient(42% 36% at 76% 14%,rgba(228,186,196,.09),transparent 74%),radial-gradient(72% 46% at 50% 108%,rgba(112,56,112,.2),transparent 74%),#1b0f1b;background-attachment:fixed}
-html[data-m=dark] body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(46% 34% at 50% 26%,rgba(214,166,192,.07),transparent 72%),radial-gradient(38% 30% at 30% 60%,rgba(150,80,120,.05),transparent 74%);filter:blur(40px)}
+html[data-m=dark] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(46% 34% at 50% 26%,rgba(214,166,192,.07),transparent 72%),radial-gradient(38% 30% at 30% 60%,rgba(150,80,120,.05),transparent 74%);filter:blur(40px)}
 html[data-m=dark] .card{background:linear-gradient(180deg,rgba(255,228,238,.045),rgba(255,228,238,0) 46%),var(--c);border:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,214,228,.09),0 26px 50px -28px rgba(8,2,8,.75),0 2px 12px rgba(8,2,8,.18)}
 html[data-m=dark] .card::before{background:linear-gradient(90deg,transparent,rgba(232,192,204,.3),transparent)}
 html[data-m=dark] .card.glow{box-shadow:inset 0 1px 0 rgba(255,218,230,.14),inset 0 18px 30px -26px rgba(232,186,204,.22),0 26px 50px -28px rgba(8,2,8,.75),0 0 60px -30px rgba(200,140,175,.25)}
@@ -381,6 +381,12 @@ html[data-m=dark] .m-nav{background:rgba(40,21,38,.72);border-color:rgba(255,226
 @keyframes dsInN{from{opacity:0;transform:translateX(36px)}}@keyframes dsInP{from{opacity:0;transform:translateX(-36px)}}
 
 .fx-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:650}
+
+/* standalone website on iPhone: no sideways scrolling, and nothing under the status bar */
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+.m-hd{top:env(safe-area-inset-top,0px)}
+html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60;pointer-events:none}
 </style></head><body><div class="wrap">
 <header><h1 id="aff"></h1><p class="sub"><span id="ic"></span><span id="pn"></span></p></header>
 <div class="bar"><nav id="nav" aria-label="Sections"></nav><div class="ctl" id="ctl"></div></div>
